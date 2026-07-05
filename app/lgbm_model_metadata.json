@@ -1,0 +1,103 @@
+{
+  "feature_columns": [
+    "Gender",
+    "Age",
+    "family_history_with_overweight",
+    "FAVC",
+    "FCVC",
+    "NCP",
+    "CAEC",
+    "CH2O",
+    "SCC",
+    "FAF",
+    "TUE",
+    "CALC",
+    "MTRANS"
+  ],
+  "categorical_cols": [
+    "Gender",
+    "family_history_with_overweight",
+    "FAVC",
+    "CAEC",
+    "SCC",
+    "CALC",
+    "MTRANS"
+  ],
+  "numerical_cols": [
+    "Age",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE"
+  ],
+  "ordinal_mappings": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "family_history_with_overweight": [
+      "no",
+      "yes"
+    ],
+    "FAVC": [
+      "no",
+      "yes"
+    ],
+    "SCC": [
+      "no",
+      "yes"
+    ],
+    "CAEC": [
+      "no",
+      "Sometimes",
+      "Frequently",
+      "Always"
+    ],
+    "CALC": [
+      "no",
+      "Sometimes",
+      "Frequently",
+      "Always"
+    ],
+    "MTRANS": [
+      "Walking",
+      "Bike",
+      "Public_Transportation",
+      "Motorbike",
+      "Automobile"
+    ]
+  },
+  "target_classes": [
+    "Insufficient_Weight",
+    "Normal_Weight",
+    "Obesity_Type_I",
+    "Obesity_Type_II",
+    "Obesity_Type_III",
+    "Overweight_Level_I",
+    "Overweight_Level_II"
+  ],
+  "columns_dropped": [
+    "Weight",
+    "Height",
+    "SMOKE"
+  ],
+  "model_type": "LGBMClassifier",
+  "train_accuracy": 1.0,
+  "test_accuracy": 0.8534278959810875,
+  "feature_importances": {
+    "Gender": 12759.0,
+    "Age": 81168.0,
+    "family_history_with_overweight": 9560.0,
+    "FAVC": 8740.0,
+    "FCVC": 38368.0,
+    "NCP": 30334.0,
+    "CAEC": 12050.0,
+    "CH2O": 49373.0,
+    "SCC": 3481.0,
+    "FAF": 57273.0,
+    "TUE": 47544.0,
+    "CALC": 16879.0,
+    "MTRANS": 12045.0
+  }
+}
