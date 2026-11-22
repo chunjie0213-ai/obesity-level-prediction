@@ -1,96 +1,60 @@
-# 🌿 Lumina Health Analytics - Obesity Risk Assessment
+# Obesity Level Prediction & Risk Assessment
+
+Data science and machine learning web application that classifies obesity risk levels from dietary habits and physical condition features. Developed by a 4-member team at TAR UMT, comparing four tree-based classification models and serving predictions through a Streamlit app.
 
 <div align="center">
-  <img src="app/logo.png" alt="Lumina Health Analytics Logo" width="150" />
+  <img src="app/logo.png" alt="Lumina Health Analytics Logo" width="140" />
 </div>
-<br>
 
-**Obesity Level Prediction & Risk Assessment** is a data science project that aims to predict obesity risk levels based on an individual's lifestyle and dietary habits. It utilizes four different machine learning models and presents the results through a modern, user-friendly interactive web application.
+## Overview
 
----
+The project trains and compares four supervised models on the **Estimation of Obesity Levels Based on Eating Habits and Physical Condition** dataset (2,111 records across 7 target classes):
 
-## 👥 Team
-This project was successfully completed as a collaborative effort by our team of **4 members**. Together, we performed data analysis, trained machine learning models, and developed the frontend prototype.
-- **Chunjietan** (and 3 other amazing collaborators)
+- Decision Tree
+- Random Forest
+- XGBoost
+- LightGBM
 
----
+The Streamlit interface collects 13 lifestyle and demographic inputs (such as age, family history, water intake, physical activity frequency, and transport mode) and outputs the predicted obesity risk category with model confidence scores.
 
-## ✨ Features
-- **Multi-Model Predictions**: The application evaluates inputs using four state-of-the-art machine learning models:
-  - 🌳 Decision Tree
-  - 🌲 Random Forest
-  - ⚡ XGBoost
-  - 🚀 LightGBM
-- **Interactive UI**: A highly professional, clean, and responsive web interface built with Streamlit, incorporating modern design aesthetics.
-- **Comprehensive Risk Analysis**: Takes 13 lifestyle features (such as daily water intake, frequency of physical activity, and family history) to calculate a confidence score and risk level (from Insufficient Weight to Obesity Type III).
-- **Personalized Recommendations**: Provides actionable feedback based on the predicted health status.
+![Model accuracy comparison](assets/accuracy_comparison.png)
 
----
-
-## 📂 Project Structure
+## Project structure
 
 ```text
-ObesityLevels_DS Assignment/
-├── README.md                           <- Project documentation (You are here!)
-├── app/                                <- Application source code and trained models
-│   ├── app.py                          <- Main Streamlit application
-│   ├── logo.png                        <- Lumina brand logo
-│   └── *.pkl / *.json                  <- Serialized models and metadata
-├── assets/                             <- Data visualization charts (PNGs)
-├── data/                               <- Dataset directory
-│   └── ObesityDataSet.csv              <- Raw and synthetic obesity dataset
-├── docs/                               <- Project documentation
-│   └── DS_Assignment.pdf               <- Assignment brief/report
-├── notebooks/                          <- Jupyter notebooks for EDA and training
-│   └── obesity_level_prediction.ipynb
-└── scripts/                            <- Python scripts for model comparison charts
-    ├── accuracy_comparison.py
-    ├── auc_bar_chart.py
-    ├── f1_score_comparison.py
-    ├── leaf_wise_gradient_boosting.py
-    └── xg_boost.py
+obesity-level-prediction/
+├── README.md
+├── app/
+│   ├── app.py                         Main Streamlit web application
+│   ├── logo.png                       Application logo
+│   └── *.pkl / *.json                 Serialized models, encoders, and metadata
+├── assets/                            Evaluation plots (accuracy, F1, AUC, confusion matrices)
+├── data/
+│   └── ObesityDataSet.csv             Dataset (2,111 records)
+├── docs/
+│   └── Obesity_Level_Prediction.pdf   Project report
+├── notebooks/
+│   └── obesity_level_prediction.ipynb EDA, feature engineering, and training notebook
+└── scripts/                           Model training and chart generation scripts
 ```
 
----
+## Setup and usage
 
-## 🚀 Getting Started
+Requires Python 3.8 or newer.
 
-### Prerequisites
-Make sure you have Python installed. We recommend using Python 3.8 or newer.
-
-### Installation
-1. **Clone the repository** (if hosted on GitHub):
-   ```bash
-   git clone https://github.com/your-username/obesity-level-prediction.git
-   cd obesity-level-prediction
-   ```
-
-2. **Install required packages**:
-   You can install the required dependencies directly using pip:
-   ```bash
-   pip install streamlit pandas numpy scikit-learn xgboost lightgbm
-   ```
-
-### Running the Application
-To run the Streamlit frontend locally, execute the following command from the root directory:
 ```bash
+git clone https://github.com/chunjie0213-ai/obesity-level-prediction.git
+cd obesity-level-prediction
+pip install streamlit pandas numpy joblib scikit-learn xgboost lightgbm
 streamlit run app/app.py
 ```
 
-The application will launch in your default web browser at `http://localhost:8501`.
+Open `http://localhost:8501` in your browser.
 
----
+## Target classes
 
-## 📊 Dataset Information
-The models were trained on the **Estimation of Obesity Levels Based on Eating Habits and Physical Condition** dataset, which includes data from individuals in Mexico, Peru, and Colombia. It features 17 attributes and 2111 records.
+`Insufficient Weight`, `Normal Weight`, `Overweight Level I`, `Overweight Level II`, `Obesity Type I`, `Obesity Type II`, and `Obesity Type III`.
 
-**Target Variable (Risk Levels):**
-- Insufficient Weight
-- Normal Weight
-- Overweight Level I, II
-- Obesity Type I, II, III
+## Disclaimer
 
----
-
-## 🛡️ Disclaimer
-*This tool is a prototype developed for educational and research purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.*
+This application is an educational prototype and is not a substitute for professional medical advice, diagnosis, or treatment.
