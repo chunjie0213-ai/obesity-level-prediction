@@ -4,6 +4,10 @@ A Streamlit app that estimates one of seven obesity levels from lifestyle answer
 
 > For learning only. It is not a medical device and does not give medical advice, a diagnosis or treatment. If you are worried about your health, speak to a doctor.
 
+## My part
+
+I built the Decision Tree model. Teammates built the other models and the rest of the project.
+
 ## Results
 
 Test accuracy on 423 held-out records:
